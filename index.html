@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ильдар Сагидуллин — AI Интегратор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #fff;
+      --fg: #0A0A0A;
+      --dark: #0A0A0A;
+      --gray: #777;
+      --lt: #F5F5F5;
+      --border: #E4E4E4;
+      --gold: #C9A96E;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section { padding: 120px 0; }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--dark);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hdr {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .hdr-right { display: flex; align-items: center; gap: 32px; }
+    .hdr-nav { display: flex; gap: 32px; }
+
+    .hdr-nav a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .hdr-nav a:hover { color: #fff; }
+
+    .hdr-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--dark);
+      padding: 10px 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .hdr-cta:hover { opacity: 0.85; }
+
+    .lang-sw { display: flex; align-items: center; }
+
+    .lang-sw button {
+      background: none;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      padding: 4px 7px;
+      transition: color 0.2s;
+    }
+
+    .lang-sw button.on { color: #fff; font-weight: 500; }
+    .lang-sw .sep { color: rgba(255,255,255,0.2); font-size: 12px; pointer-events: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 42%;
+      position: relative;
+      padding-top: 64px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 56px 80px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 5.5vw, 82px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.2vw, 30px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle .gold { color: var(--gold); }
+
+    .hero-desc {
+      font-size: clamp(14px, 1.2vw, 17px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-stat svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .hero-stat span {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      max-width: 120px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 16px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover { opacity: 0.88; }
+
+    .hero-cta-note {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-cta-note span:first-child {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-cta-note span:last-child {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-location {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* Photo column */
+    .hero-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+
+    /* Gradient blending left edge of photo into dark bg */
+    .hero-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--dark) 0%, transparent 30%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Photo placeholder (remove once photo added) */
+    .hero-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-placeholder span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.15);
+    }
+
+    /* ── SHARED ── */
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 200;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 64px;
+    }
+
+    /* ── METHOD ── */
+    #method { border-top: 1px solid var(--border); }
+
+    .method-quote {
+      font-size: clamp(17px, 2.2vw, 26px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--fg);
+      border-left: 2px solid var(--fg);
+      padding-left: 28px;
+      max-width: 660px;
+      margin-bottom: 72px;
+    }
+
+    .steps { list-style: none; border-top: 1px solid var(--border); }
+
+    .step {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+    }
+
+    .step-n {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+    }
+
+    .step-t {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── CASES ── */
+    #cases { background: var(--lt); border-top: 1px solid var(--border); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+
+    .card-title { font-size: 19px; font-weight: 400; line-height: 1.35; margin-bottom: 28px; }
+
+    .card-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .card-txt { font-size: 14px; font-weight: 300; line-height: 1.75; color: #555; margin-bottom: 20px; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+
+    .pill { font-size: 11px; font-weight: 400; color: var(--gray); border: 1px solid var(--border); padding: 4px 12px; }
+
+    .card-result { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border); }
+    .card-result-main { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .card-meta { font-size: 12px; font-weight: 300; color: var(--gray); letter-spacing: 0.03em; }
+
+    .cases-note { margin-top: 36px; text-align: center; font-size: 14px; font-weight: 300; color: var(--gray); }
+
+    /* ── SERVICES ── */
+    #services { border-top: 1px solid var(--border); }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .svc { padding: 52px 40px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .svc-num { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: var(--gray); margin-bottom: 28px; }
+
+    .svc-title { font-size: 30px; font-weight: 200; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.15; margin-bottom: 18px; }
+
+    .svc-desc { font-size: 14px; font-weight: 300; line-height: 1.8; color: #666; }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--lt); border-top: 1px solid var(--border); }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .tool-card {
+      background: var(--bg);
+      padding: 28px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tool-img-wrap { height: 40px; display: flex; align-items: center; justify-content: center; }
+
+    .tool-logo { max-height: 40px; max-width: 90px; width: auto; object-fit: contain; display: block; }
+
+    .tool-name { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); text-align: center; }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--border); }
+
+    .contact-tg { max-width: 580px; }
+    .contact-tg-text { font-size: 18px; font-weight: 300; line-height: 1.7; color: var(--fg); margin-bottom: 36px; }
+    .btn-tg { display: inline-block; padding: 18px 48px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+
+    .form-w { max-width: 580px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+    .field { display: flex; flex-direction: column; gap: 10px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+
+    .field input,
+    .field textarea {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      padding: 13px 16px;
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .field input:focus, .field textarea:focus { border-color: var(--fg); }
+    .field textarea { min-height: 130px; resize: none; }
+
+    .btn-sub {
+      display: inline-block;
+      background: var(--fg);
+      color: #fff;
+      border: none;
+      padding: 15px 48px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-sub:hover { opacity: 0.75; }
+
+    .form-ok { display: none; font-size: 14px; font-weight: 300; color: var(--gray); margin-top: 20px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); padding: 48px 0; }
+
+    .ftr {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .ftr-brand { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+    .ftr-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+
+    .ftr-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .ftr-link:hover { color: #fff; }
+
+    .ftr-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .ftr-icon-round { border-radius: 50%; }
+    .ftr-icon-sq { border-radius: 4px; }
+
+    .ftr-link:hover .ftr-icon { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-photo { display: none; }
+      .hero-content { padding: 80px 24px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .svc-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .hdr { padding: 0 20px; }
+      .hdr-nav { display: none; }
+      .section { padding: 80px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .ftr { padding: 0 20px; flex-direction: column; align-items: flex-start; }
+      .tools-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a href="#hero" class="logo" data-i18n="site-name">Ильдар Сагидуллин</a>
+    <div class="hdr-right">
+      <nav class="hdr-nav">
+        <a href="#method"   data-i18n="nav-method">Метод</a>
+        <a href="#cases"    data-i18n="nav-cases">Кейсы</a>
+        <a href="#services" data-i18n="nav-services">Услуги</a>
+        <a href="#contact"  data-i18n="nav-contact">Контакт</a>
+      </nav>
+      <a href="#contact" class="hdr-cta" data-i18n="nav-cta">Оставить заявку</a>
+      <div class="lang-sw">
+        <button id="lru" class="on" onclick="setLang('ru')">RU</button>
+        <span class="sep">/</span>
+        <button id="len" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero-eyebrow">AI Интегратор</p>
+
+    <h1 class="hero-title">
+      <span data-i18n="hero-t1">УВЕЛИЧИВАЮ</span><br>
+      <span data-i18n="hero-t2">ЭФФЕКТИВНОСТЬ</span><br>
+      <span data-i18n="hero-t3">СОТРУДНИКОВ</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      <span data-i18n="hero-sub1">С ПОМОЩЬЮ </span><span class="gold">AI</span><span data-i18n="hero-sub2">-ИНСТРУМЕНТОВ</span>
+    </p>
+
+    <p class="hero-desc" data-i18n="hero-desc">Внедряю AI-решения, которые берут рутину на себя, ускоряют процессы и увеличивают результат команды.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <polyline points="1,15 6,9 10,12 15,5 19,7"/><polyline points="15,5 19,5 19,9"/>
+        </svg>
+        <span data-i18n="hero-stat1">Больше обработанных заявок</span>
+      </div>
+      <div class="hero-stat">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="10" cy="10" r="8"/><polyline points="10,5 10,10 13,13"/>
+        </svg>
+        <span data-i18n="hero-stat2">Меньше рутины и ошибок</span>
+      </div>
+      <div class="hero-stat">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="7" cy="6" r="3"/><circle cx="14" cy="6" r="2.5"/><path d="M1,17c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14,11c2.2.3 4 2.3 4 4.8"/>
+        </svg>
+        <span data-i18n="hero-stat3">Эффективная команда без найма</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-gold" data-i18n="hero-cta">РАЗОБРАТЬ МОЙ БИЗНЕС</a>
+      <div class="hero-cta-note">
+        <span data-i18n="hero-note1">Бесплатный разбор</span>
+        <span data-i18n="hero-note2">20 минут · онлайн · без обязательств</span>
+      </div>
+    </div>
+
+    <p class="hero-location" data-i18n="hero-loc">РАБОТАЮ УДАЛЁННО ПО ВСЕМУ МИРУ · ВЬЕТНАМ</p>
+  </div>
+
+  <!-- Замените на: <img src="assets/hero-photo.jpg" alt="Ильдар Сагидуллин" ...> когда добавите фото -->
+  <div class="hero-photo">
+    <img src="assets/hero-photo.png" alt="Ильдар Сагидуллин"
+         style="width:100%;height:100%;object-fit:cover;object-position:left center;"
+         onerror="this.parentNode.innerHTML='<div class=\'hero-photo-placeholder\'><span>Добавьте фото: assets/hero-photo.jpg</span></div>'" />
+  </div>
+</section>
+
+
+<!-- METHOD -->
+<section id="method" class="section">
+  <div class="container">
+    <span class="eyebrow" data-i18n="method-eyebrow">Метод работы</span>
+    <h2 data-i18n="method-h2">Как я работаю</h2>
+    <blockquote class="method-quote" data-i18n="method-quote">«AI не заменит человека. Но человек с AI заменит человека без AI.»</blockquote>
+    <ul class="steps">
+      <li class="step"><span class="step-n">01</span><span class="step-t" data-i18n="step-1">Расписываю все процессы рабочего дня</span></li>
+      <li class="step"><span class="step-n">02</span><span class="step-t" data-i18n="step-2">Определяю, какие задачи рутинные и могут быть переданы AI</span></li>
+      <li class="step"><span class="step-n">03</span><span class="step-t" data-i18n="step-3">Подбираю инструменты индивидуально под каждого сотрудника и под конкретный процесс</span></li>
+      <li class="step"><span class="step-n">04</span><span class="step-t" data-i18n="step-4">Настраиваю подходящий инструмент</span></li>
+      <li class="step"><span class="step-n">05</span><span class="step-t" data-i18n="step-5">Обучаю и фиксирую результат</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- CASES -->
+<section id="cases" class="section">
+  <div class="container">
+    <span class="eyebrow" data-i18n="cases-eyebrow">Реализованные проекты</span>
+    <h2 data-i18n="cases-h2">Кейсы</h2>
+    <div class="grid-3">
+
+      <div class="card">
+        <p class="card-tag"   data-i18n="c1-tag">Страховая компания · Казахстан</p>
+        <p class="card-title" data-i18n="c1-title">Автоматизация найма агентов</p>
+        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+        <p class="card-txt"   data-i18n="c1-task">Автоматизировать поиск, отбор и онбординг агентов</p>
+        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+        <p class="card-txt"   data-i18n="c1-sol">Автоворонка из HR-ресурсов → Telegram-бот → закрытая группа обучения + AI-бот для FAQ</p>
+        <div class="pills"><span class="pill">Claude</span><span class="pill">Claude Code</span><span class="pill">Salebot</span></div>
+        <div class="card-result">
+          <p class="card-result-main" data-i18n="c1-result">+23 готовых агента вместо 5 ранее</p>
+          <p class="card-meta"        data-i18n="c1-time">Срок — 1 неделя</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-tag"   data-i18n="c2-tag">Сеть таксопарков · Казахстан</p>
+        <p class="card-title" data-i18n="c2-title">AI-оператор для регистрации водителей</p>
+        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+        <p class="card-txt"   data-i18n="c2-task">Снизить нагрузку на операторов при регистрации водителей</p>
+        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+        <p class="card-txt"   data-i18n="c2-sol">Человекоподобный AI-оператор — отвечает на вопросы, собирает документы</p>
+        <div class="pills"><span class="pill">Nextbot</span><span class="pill">Claude</span><span class="pill">Claude Code</span></div>
+        <div class="card-result">
+          <p class="card-result-main" data-i18n="c2-result">Экономия $1000+/мес на ФОТ</p>
+          <p class="card-meta"        data-i18n="c2-time">Срок: 2 недели · найм 2 операторов не потребовался</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-tag"   data-i18n="c3-tag">Контент / Личный бренд</p>
+        <p class="card-title" data-i18n="c3-title">AI-двойник эксперта</p>
+        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+        <p class="card-txt"   data-i18n="c3-task">Обрабатывать входящие заявки из Instagram без бесплатных консультаций</p>
+        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+        <p class="card-txt"   data-i18n="c3-sol">AI-двойник на базе ChatGPT — проводит консультацию и закрывает на следующий шаг</p>
+        <div class="pills"><span class="pill">ChatGPT</span></div>
+        <div class="card-result">
+          <p class="card-result-main" data-i18n="c3-result">+10 прогретых клиентов/мес</p>
+          <p class="card-meta"        data-i18n="c3-time">Срок: 3 дня · из необработанного трафика</p>
+        </div>
+      </div>
+
+    </div>
+    <p class="cases-note" data-i18n="cases-note">+ ещё 20 реализованных проектов: от сайтов до сложных связок автоматизации</p>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <span class="eyebrow" data-i18n="svc-eyebrow">Чем могу помочь</span>
+    <h2 data-i18n="svc-h2">Услуги</h2>
+    <div class="svc-grid">
+      <div class="svc">
+        <span class="svc-num">01</span>
+        <p class="svc-title" data-i18n="svc1-title">Аудит</p>
+        <p class="svc-desc"  data-i18n="svc1-desc">Разбираем процессы, находим где AI даст реальный результат</p>
+      </div>
+      <div class="svc">
+        <span class="svc-num">02</span>
+        <p class="svc-title" data-i18n="svc2-title">Интеграция</p>
+        <p class="svc-desc"  data-i18n="svc2-desc">Настраиваю инструменты под ваш бизнес и команду</p>
+      </div>
+      <div class="svc">
+        <span class="svc-num">03</span>
+        <p class="svc-title" data-i18n="svc3-title">Обучение</p>
+        <p class="svc-desc"  data-i18n="svc3-desc">Обучаю сотрудников работать с новыми инструментами</p>
+      </div>
+      <div class="svc">
+        <span class="svc-num">04</span>
+        <p class="svc-title" data-i18n="svc4-title">Разработка</p>
+        <p class="svc-desc"  data-i18n="svc4-desc">Разработка сложных решений с помощью проверенных партнёров</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+  <div class="container">
+    <span class="eyebrow" data-i18n="tools-eyebrow">Стек</span>
+    <h2 data-i18n="tools-h2">Инструменты</h2>
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-claude.jpg" alt="Claude" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Claude</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-claudecode.jpg" alt="Claude Code" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Claude Code</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-chatgpt.jpg" alt="ChatGPT" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">ChatGPT</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-salebot.png" alt="Salebot" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Salebot</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-nextbot.png" alt="Nextbot" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Nextbot</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-make.jpg" alt="Make" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Make</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-n8n.jpg" alt="n8n" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">n8n</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-notion.jpg" alt="Notion" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Notion</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-perplexity.jpg" alt="Perplexity" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Perplexity</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-elevenlabs.jpg" alt="Eleven Labs" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Eleven Labs</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-lovable.jpg" alt="Lovable" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Lovable</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-cursor.jpg" alt="Cursor" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Cursor</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-klingai.jpg" alt="Kling AI" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">Kling AI</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-img-wrap"><img src="assets/logo-heygen.jpg" alt="HeyGen" class="tool-logo" onerror="this.style.display='none'" /></div>
+        <span class="tool-name">HeyGen</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <span class="eyebrow" data-i18n="contact-eyebrow">Связаться</span>
+    <h2 data-i18n="contact-h2">Обсудим автоматизацию вашего бизнеса</h2>
+    <div class="contact-tg">
+      <p class="contact-tg-text" data-i18n="contact-text">Пиши мне в Telegram, обсудим автоматизацию твоего бизнеса. Скину тебе библиотеку промтов для предпринимателя.</p>
+      <a href="https://t.me/ildarssagidullin" target="_blank" rel="noopener" class="btn-gold btn-tg" data-i18n="contact-btn">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftr">
+    <span class="ftr-brand" data-i18n="ftr-brand">Ильдар Сагидуллин · 2026</span>
+    <div class="ftr-links">
+
+      <a href="https://t.me/+XDhNXnbTDwE1ZDRi" target="_blank" rel="noopener" class="ftr-link">
+        <img src="assets/icon-telegram.jpg" alt="Telegram" class="ftr-icon ftr-icon-round" />
+        <span data-i18n="ftr-tgclub">Telegram AI Club</span>
+      </a>
+
+      <a href="https://t.me/IldarSagidullin" target="_blank" rel="noopener" class="ftr-link">
+        <img src="assets/icon-telegram.jpg" alt="Telegram" class="ftr-icon ftr-icon-round" />
+        Telegram
+      </a>
+
+      <a href="https://instagram.com/sagidullinir" target="_blank" rel="noopener" class="ftr-link">
+        <img src="assets/icon-instagram.jpg" alt="Instagram" class="ftr-icon ftr-icon-sq" />
+        Instagram
+      </a>
+
+      <a href="https://threads.net/@sagidullinir" target="_blank" rel="noopener" class="ftr-link">
+        <img src="assets/icon-threads.jpg" alt="Threads" class="ftr-icon ftr-icon-sq" />
+        Threads
+      </a>
+
+    </div>
+  </div>
+</footer>
+
+
+<script>
+const T = {
+  ru: {
+    'site-name':'Ильдар Сагидуллин',
+    'nav-method':'Метод','nav-cases':'Кейсы','nav-services':'Услуги','nav-contact':'Контакт','nav-cta':'Оставить заявку',
+    'hero-eyebrow':'AI Интегратор',
+    'hero-t1':'УВЕЛИЧИВАЮ','hero-t2':'ЭФФЕКТИВНОСТЬ','hero-t3':'СОТРУДНИКОВ',
+    'hero-sub1':'С ПОМОЩЬЮ ','hero-sub2':'-ИНСТРУМЕНТОВ',
+    'hero-desc':'Внедряю AI-решения, которые берут рутину на себя, ускоряют процессы и увеличивают результат команды.',
+    'hero-stat1':'Больше обработанных заявок','hero-stat2':'Меньше рутины и ошибок','hero-stat3':'Эффективная команда без найма',
+    'hero-cta':'РАЗОБРАТЬ МОЙ БИЗНЕС',
+    'hero-note1':'Бесплатный разбор','hero-note2':'20 минут · онлайн · без обязательств',
+    'hero-loc':'РАБОТАЮ УДАЛЁННО ПО ВСЕМУ МИРУ · ВЬЕТНАМ',
+    'method-eyebrow':'Метод работы','method-h2':'Как я работаю',
+    'method-quote':'«AI не заменит человека. Но человек с AI заменит человека без AI.»',
+    'step-1':'Расписываю все процессы рабочего дня',
+    'step-2':'Определяю, какие задачи рутинные и могут быть переданы AI',
+    'step-3':'Подбираю инструменты индивидуально под каждого сотрудника и под конкретный процесс',
+    'step-4':'Настраиваю подходящий инструмент',
+    'step-5':'Обучаю и фиксирую результат',
+    'cases-eyebrow':'Реализованные проекты','cases-h2':'Кейсы',
+    'lbl-task':'Задача','lbl-sol':'Решение',
+    'c1-tag':'Страховая компания · Казахстан','c1-title':'Автоматизация найма агентов',
+    'c1-task':'Автоматизировать поиск, отбор и онбординг агентов',
+    'c1-sol':'Автоворонка из HR-ресурсов → Telegram-бот → закрытая группа обучения + AI-бот для FAQ',
+    'c1-result':'+23 готовых агента вместо 5 ранее','c1-time':'Срок — 1 неделя',
+    'c2-tag':'Сеть таксопарков · Казахстан','c2-title':'AI-оператор для регистрации водителей',
+    'c2-task':'Снизить нагрузку на операторов при регистрации водителей',
+    'c2-sol':'Человекоподобный AI-оператор — отвечает на вопросы, собирает документы',
+    'c2-result':'Экономия $1000+/мес на ФОТ','c2-time':'Срок: 2 недели · найм 2 операторов не потребовался',
+    'c3-tag':'Контент / Личный бренд','c3-title':'AI-двойник эксперта',
+    'c3-task':'Обрабатывать входящие заявки из Instagram без бесплатных консультаций',
+    'c3-sol':'AI-двойник на базе ChatGPT — проводит консультацию и закрывает на следующий шаг',
+    'c3-result':'+10 прогретых клиентов/мес','c3-time':'Срок: 3 дня · из необработанного трафика',
+    'cases-note':'+ ещё 20 реализованных проектов: от сайтов до сложных связок автоматизации',
+    'svc-eyebrow':'Чем могу помочь','svc-h2':'Услуги',
+    'svc1-title':'Аудит','svc1-desc':'Разбираем процессы, находим где AI даст реальный результат',
+    'svc2-title':'Интеграция','svc2-desc':'Настраиваю инструменты под ваш бизнес и команду',
+    'svc3-title':'Обучение','svc3-desc':'Обучаю сотрудников работать с новыми инструментами',
+    'svc4-title':'Разработка','svc4-desc':'Разработка сложных решений с помощью проверенных партнёров',
+    'tools-eyebrow':'Стек','tools-h2':'Инструменты',
+    'contact-eyebrow':'Связаться','contact-h2':'Обсудим автоматизацию вашего бизнеса',
+    'contact-text':'Пиши мне в Telegram, обсудим автоматизацию твоего бизнеса. Скину тебе библиотеку промтов для предпринимателя.',
+    'contact-btn':'Написать в Telegram',
+    'ftr-brand':'Ильдар Сагидуллин · 2026','ftr-tgclub':'Telegram AI Club'
+  },
+  en: {
+    'site-name':'Ildar Sagidullin',
+    'nav-method':'Method','nav-cases':'Cases','nav-services':'Services','nav-contact':'Contact','nav-cta':'Get in touch',
+    'hero-eyebrow':'AI Integrator',
+    'hero-t1':'GROWING','hero-t2':'TEAM','hero-t3':'EFFICIENCY',
+    'hero-sub1':'WITH ','hero-sub2':'-AUTOMATION',
+    'hero-desc':'I implement AI solutions that take over routine work, speed up processes, and multiply team results.',
+    'hero-stat1':'More processed leads','hero-stat2':'Less routine and errors','hero-stat3':'Efficient team without new hires',
+    'hero-cta':'ANALYZE MY BUSINESS',
+    'hero-note1':'Free analysis','hero-note2':'20 min · online · no obligations',
+    'hero-loc':'WORKING REMOTELY WORLDWIDE · VIETNAM',
+    'method-eyebrow':'How I work','method-h2':'My approach',
+    'method-quote':'"AI won\'t replace people. But a person with AI will replace a person without AI."',
+    'step-1':'Map out all daily workflows in detail',
+    'step-2':'Identify which tasks are repetitive and can be delegated to AI',
+    'step-3':'Select tools individually for each employee and each specific process',
+    'step-4':'Configure and deploy the right tool',
+    'step-5':'Train the team and measure the outcome',
+    'cases-eyebrow':'Case studies','cases-h2':'Cases',
+    'lbl-task':'Challenge','lbl-sol':'Solution',
+    'c1-tag':'Insurance company · Kazakhstan','c1-title':'Agent hiring automation',
+    'c1-task':'Automate search, screening, and onboarding of agents',
+    'c1-sol':'Automated funnel from HR platforms → Telegram bot → private training group + AI FAQ bot',
+    'c1-result':'+23 ready agents vs. 5 before','c1-time':'Timeline — 1 week',
+    'c2-tag':'Taxi fleet network · Kazakhstan','c2-title':'AI operator for driver registration',
+    'c2-task':'Reduce operator workload during driver registration',
+    'c2-sol':'Human-like AI operator that answers questions and collects documents',
+    'c2-result':'$1,000+/mo saved on payroll','c2-time':'Timeline: 2 weeks · hiring 2 operators was not needed',
+    'c3-tag':'Content / Personal brand','c3-title':'AI expert twin',
+    'c3-task':'Handle incoming Instagram leads without giving away free consultations',
+    'c3-sol':'ChatGPT-based AI twin that runs the consult and closes to the next step',
+    'c3-result':'+10 warmed leads/mo','c3-time':'Timeline: 3 days · from unprocessed traffic',
+    'cases-note':'+ 20 more completed projects: from websites to complex automation workflows',
+    'svc-eyebrow':'What I offer','svc-h2':'Services',
+    'svc1-title':'Audit','svc1-desc':'We map your processes and find where AI will deliver real results',
+    'svc2-title':'Integration','svc2-desc':'I configure tools tailored to your business and team',
+    'svc3-title':'Training','svc3-desc':'I train your team to work confidently with new tools',
+    'svc4-title':'Development','svc4-desc':'Complex solution development with proven partners',
+    'tools-eyebrow':'Toolstack','tools-h2':'Tools',
+    'contact-eyebrow':'Get in touch','contact-h2':"Let's discuss automating your business",
+    'contact-text':"Write me on Telegram — we'll discuss automating your business. I'll send you a prompt library for entrepreneurs.",
+    'contact-btn':'Message on Telegram',
+    'ftr-brand':'Ildar Sagidullin · 2026','ftr-tgclub':'Telegram AI Club'
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.getElementById('lru').classList.toggle('on', lang === 'ru');
+  document.getElementById('len').classList.toggle('on', lang === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = T[lang][el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  localStorage.setItem('lang', lang);
+}
+
+(function () {
+  if (localStorage.getItem('lang') === 'en') setLang('en');
+})();
+
+function handleSend(e) {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.name.value.trim() || !f.contact.value.trim() || !f.message.value.trim()) return;
+  const btn = f.querySelector('.btn-sub');
+  btn.disabled = true;
+  btn.style.opacity = '0.4';
+  setTimeout(() => { f.reset(); document.getElementById('form-ok').style.display = 'block'; }, 400);
+}
+</script>
+</body>
+</html>
