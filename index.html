@@ -114,10 +114,10 @@
 
     /* ── HERO ── */
     #hero {
-      min-height: 100vh;
       background: var(--dark);
       display: grid;
       grid-template-columns: 1fr 42%;
+      align-items: center;
       position: relative;
       padding-top: 64px;
     }
@@ -141,7 +141,7 @@
     }
 
     .hero-title {
-      font-size: clamp(44px, 5.5vw, 82px);
+      font-size: clamp(36px, 4.5vw, 68px);
       font-weight: 700;
       letter-spacing: -0.01em;
       text-transform: uppercase;
@@ -261,8 +261,8 @@
     .hero-photo img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: right center;
+      object-fit: contain;
+      object-position: center top;
       display: block;
     }
 
@@ -291,6 +291,61 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.15);
+    }
+
+    /* ── WHY SECTION ── */
+    .why-section {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 42%;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-title {
+      font-size: clamp(26px, 3.5vw, 46px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    .why-body {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .why-body p {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .why-accent {
+      display: block;
+      font-size: clamp(20px, 2.5vw, 32px);
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .why-right {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .why-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* ── SHARED ── */
@@ -325,6 +380,31 @@
       padding-left: 28px;
       max-width: 660px;
       margin-bottom: 72px;
+    }
+
+    .method-inner {
+      display: grid;
+      grid-template-columns: 1fr 44%;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .method-right {
+      border-radius: 4px;
+      overflow: hidden;
+      position: sticky;
+      top: 88px;
+    }
+
+    .method-img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    @media (max-width: 960px) {
+      .method-inner { grid-template-columns: 1fr; gap: 40px; }
+      .method-right { position: static; }
     }
 
     .steps { list-style: none; border-top: 1px solid var(--border); }
@@ -363,9 +443,24 @@
     .card {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 40px 32px;
+      padding: 0;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .card-tag {
@@ -403,6 +498,33 @@
     /* ── SERVICES ── */
     #services { border-top: 1px solid var(--border); }
 
+    .price-block {
+      margin-top: 48px;
+      padding: 36px 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .price-main { display: flex; flex-direction: column; gap: 4px; }
+    .price-label { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+    .price-val { font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: var(--fg); line-height: 1; }
+    .price-period { font-size: 18px; font-weight: 300; color: var(--gray); }
+
+    .price-discount { display: flex; align-items: center; gap: 16px; }
+    .price-disc-badge {
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .price-disc-text { font-size: 15px; font-weight: 300; color: var(--gray); max-width: 220px; line-height: 1.5; }
+
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -413,6 +535,8 @@
     .svc { padding: 52px 40px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
     .svc-num { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: var(--gray); margin-bottom: 28px; }
+
+    .svc-not-included { margin-top: 16px; font-size: 11px; font-weight: 400; color: var(--gold); letter-spacing: 0.02em; line-height: 1.5; }
 
     .svc-title { font-size: 30px; font-weight: 200; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.15; margin-bottom: 18px; }
 
@@ -552,6 +676,8 @@
       .hero-photo { display: none; }
       .hero-content { padding: 80px 24px; }
       .grid-3 { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 40px; }
+      .why-right { max-height: 360px; }
       .svc-grid { grid-template-columns: 1fr; }
     }
 
@@ -597,13 +723,13 @@
     <p class="hero-eyebrow" data-i18n="hero-eyebrow">AI Интегратор</p>
 
     <h1 class="hero-title">
-      <span data-i18n="hero-t1">УВЕЛИЧИВАЮ</span><br>
+      <span data-i18n="hero-t1">УВЕЛИЧЬТЕ</span><br>
       <span data-i18n="hero-t2">ЭФФЕКТИВНОСТЬ</span><br>
-      <span data-i18n="hero-t3">СОТРУДНИКОВ</span>
+      <span data-i18n="hero-t3">ВАШИХ СОТРУДНИКОВ</span>
     </h1>
 
     <p class="hero-subtitle">
-      <span data-i18n="hero-sub1">С ПОМОЩЬЮ </span><span class="gold">AI</span><span data-i18n="hero-sub2">-ИНСТРУМЕНТОВ</span>
+      <span data-i18n="hero-sub1">С ПОМОЩЬЮ ИНСТРУМЕНТОВ </span><span class="gold">AI</span><span data-i18n="hero-sub2"> УЖЕ СЕГОДНЯ</span>
     </p>
 
     <p class="hero-desc" data-i18n="hero-desc">Внедряю AI-решения, которые берут рутину на себя, ускоряют процессы и увеличивают результат команды.</p>
@@ -640,28 +766,49 @@
     <p class="hero-location" data-i18n="hero-loc">РАБОТАЮ УДАЛЁННО ПО ВСЕМУ МИРУ · ВЬЕТНАМ</p>
   </div>
 
-  <!-- Замените на: <img src="assets/hero-photo.jpg" alt="Ильдар Сагидуллин" ...> когда добавите фото -->
   <div class="hero-photo">
-    <img src="assets/hero-photo.png" alt="Ильдар Сагидуллин"
-         style="width:100%;height:100%;object-fit:cover;object-position:left center;"
-         onerror="this.parentNode.innerHTML='<div class=\'hero-photo-placeholder\'><span>Добавьте фото: assets/hero-photo.jpg</span></div>'" />
+    <img src="assets/hero-photo2.png" alt="Ильдар Сагидуллин"
+         style="width:100%;height:100%;object-fit:contain;object-position:center bottom;"
+         onerror="this.parentNode.innerHTML='<div class=\'hero-photo-placeholder\'><span>Фото не найдено</span></div>'" />
+  </div>
+</section>
+
+
+<!-- WHY -->
+<section id="why" class="section why-section">
+  <div class="why-inner container">
+    <div class="why-left">
+      <h2 class="why-title" data-i18n="why-title">Почему внедрение AI в ваш бизнес провалится</h2>
+      <div class="why-body">
+        <p data-i18n="why-p1">Меня зовут Ильдар Сагидуллин. Я не программист и не разработчик. Я тот, кто понимает бизнес-процессы изнутри и подбирает под них AI-инструменты.</p>
+        <p><span class="why-accent" data-i18n="why-stat">95% попыток внедрить AI заканчиваются провалом.</span><span data-i18n="why-p2"> За 2025 год я прошёл через десятки внедрений. И вот что я вижу постоянно: бизнес пытается внедрять новые технологии по старым правилам.</span></p>
+        <p data-i18n="why-p3">За время работы я попробовал десятки подходов. И самым результативным оказался один — внедрение через людей. Именно на этом построен мой метод.</p>
+      </div>
+    </div>
+    <div class="why-right">
+      <img src="assets/why-photo.png" alt="" class="why-img" />
+    </div>
   </div>
 </section>
 
 
 <!-- METHOD -->
 <section id="method" class="section">
-  <div class="container">
-    <span class="eyebrow" data-i18n="method-eyebrow">Метод работы</span>
-    <h2 data-i18n="method-h2">Как я работаю</h2>
-    <blockquote class="method-quote" data-i18n="method-quote">«AI не заменит человека. Но человек с AI заменит человека без AI.»</blockquote>
-    <ul class="steps">
-      <li class="step"><span class="step-n">01</span><span class="step-t" data-i18n="step-1">Расписываю все процессы рабочего дня</span></li>
-      <li class="step"><span class="step-n">02</span><span class="step-t" data-i18n="step-2">Определяю, какие задачи рутинные и могут быть переданы AI</span></li>
-      <li class="step"><span class="step-n">03</span><span class="step-t" data-i18n="step-3">Подбираю инструменты индивидуально под каждого сотрудника и под конкретный процесс</span></li>
-      <li class="step"><span class="step-n">04</span><span class="step-t" data-i18n="step-4">Настраиваю подходящий инструмент</span></li>
-      <li class="step"><span class="step-n">05</span><span class="step-t" data-i18n="step-5">Обучаю и фиксирую результат</span></li>
-    </ul>
+  <div class="method-inner container">
+    <div class="method-left">
+      <span class="eyebrow" data-i18n="method-eyebrow">Метод работы</span>
+      <h2 data-i18n="method-h2">Как я работаю</h2>
+<ul class="steps">
+        <li class="step"><span class="step-n">01</span><span class="step-t" data-i18n="step-1">Расписываю все процессы рабочего дня</span></li>
+        <li class="step"><span class="step-n">02</span><span class="step-t" data-i18n="step-2">Определяю, какие задачи рутинные и могут быть переданы AI</span></li>
+        <li class="step"><span class="step-n">03</span><span class="step-t" data-i18n="step-3">Подбираю инструменты индивидуально под каждого сотрудника и под конкретный процесс</span></li>
+        <li class="step"><span class="step-n">04</span><span class="step-t" data-i18n="step-4">Настраиваю подходящий инструмент</span></li>
+        <li class="step"><span class="step-n">05</span><span class="step-t" data-i18n="step-5">Обучаю и фиксирую результат</span></li>
+      </ul>
+    </div>
+    <div class="method-right">
+      <img src="assets/method-photo.png" alt="" class="method-img" />
+    </div>
   </div>
 </section>
 
@@ -674,44 +821,53 @@
     <div class="grid-3">
 
       <div class="card">
-        <p class="card-tag"   data-i18n="c1-tag">Страховая компания · Казахстан</p>
-        <p class="card-title" data-i18n="c1-title">Автоматизация найма агентов</p>
-        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
-        <p class="card-txt"   data-i18n="c1-task">Автоматизировать поиск, отбор и онбординг агентов</p>
-        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
-        <p class="card-txt"   data-i18n="c1-sol">Автоворонка из HR-ресурсов → Telegram-бот → закрытая группа обучения + AI-бот для FAQ</p>
-        <div class="pills"><span class="pill">Claude</span><span class="pill">Claude Code</span><span class="pill">Salebot</span></div>
-        <div class="card-result">
-          <p class="card-result-main" data-i18n="c1-result">+23 готовых агента вместо 5 ранее</p>
-          <p class="card-meta"        data-i18n="c1-time">Срок — 1 неделя</p>
+        <img src="assets/case1.png" alt="" class="card-img" />
+        <div class="card-body">
+          <p class="card-tag"   data-i18n="c1-tag">Страховая компания · Казахстан</p>
+          <p class="card-title" data-i18n="c1-title">Автоматизация найма агентов</p>
+          <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+          <p class="card-txt"   data-i18n="c1-task">Автоматизировать поиск, отбор и онбординг агентов</p>
+          <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+          <p class="card-txt"   data-i18n="c1-sol">Автоворонка из HR-ресурсов → Telegram-бот → закрытая группа обучения + AI-бот для FAQ</p>
+          <div class="pills"><span class="pill">Claude</span><span class="pill">Claude Code</span><span class="pill">Salebot</span></div>
+          <div class="card-result">
+            <p class="card-result-main" data-i18n="c1-result">+23 готовых агента вместо 5 ранее</p>
+            <p class="card-meta"        data-i18n="c1-time">Срок — 1 неделя</p>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <p class="card-tag"   data-i18n="c2-tag">Сеть таксопарков · Казахстан</p>
-        <p class="card-title" data-i18n="c2-title">AI-оператор для регистрации водителей</p>
-        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
-        <p class="card-txt"   data-i18n="c2-task">Снизить нагрузку на операторов при регистрации водителей</p>
-        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
-        <p class="card-txt"   data-i18n="c2-sol">Человекоподобный AI-оператор — отвечает на вопросы, собирает документы</p>
-        <div class="pills"><span class="pill">Nextbot</span><span class="pill">Claude</span><span class="pill">Claude Code</span></div>
-        <div class="card-result">
-          <p class="card-result-main" data-i18n="c2-result">Экономия $1000+/мес на ФОТ</p>
-          <p class="card-meta"        data-i18n="c2-time">Срок: 2 недели · найм 2 операторов не потребовался</p>
+        <img src="assets/case2.png" alt="" class="card-img" />
+        <div class="card-body">
+          <p class="card-tag"   data-i18n="c2-tag">Сеть таксопарков · Казахстан</p>
+          <p class="card-title" data-i18n="c2-title">AI-оператор для регистрации водителей</p>
+          <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+          <p class="card-txt"   data-i18n="c2-task">Снизить нагрузку на операторов при регистрации водителей</p>
+          <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+          <p class="card-txt"   data-i18n="c2-sol">Человекоподобный AI-оператор — отвечает на вопросы, собирает документы</p>
+          <div class="pills"><span class="pill">Nextbot</span><span class="pill">Claude</span><span class="pill">Claude Code</span></div>
+          <div class="card-result">
+            <p class="card-result-main" data-i18n="c2-result">Экономия $1000+/мес на ФОТ</p>
+            <p class="card-meta"        data-i18n="c2-time">Срок: 2 недели · найм 2 операторов не потребовался</p>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <p class="card-tag"   data-i18n="c3-tag">Контент / Личный бренд</p>
-        <p class="card-title" data-i18n="c3-title">AI-двойник эксперта</p>
-        <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
-        <p class="card-txt"   data-i18n="c3-task">Обрабатывать входящие заявки из Instagram без бесплатных консультаций</p>
-        <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
-        <p class="card-txt"   data-i18n="c3-sol">AI-двойник на базе ChatGPT — проводит консультацию и закрывает на следующий шаг</p>
-        <div class="pills"><span class="pill">ChatGPT</span></div>
-        <div class="card-result">
-          <p class="card-result-main" data-i18n="c3-result">+10 прогретых клиентов/мес</p>
-          <p class="card-meta"        data-i18n="c3-time">Срок: 3 дня · из необработанного трафика</p>
+        <img src="assets/case3.png" alt="" class="card-img" />
+        <div class="card-body">
+          <p class="card-tag"   data-i18n="c3-tag">Контент / Личный бренд</p>
+          <p class="card-title" data-i18n="c3-title">AI-двойник эксперта</p>
+          <p class="card-lbl"   data-i18n="lbl-task">Задача</p>
+          <p class="card-txt"   data-i18n="c3-task">Увеличить продажи из входящего трафика Instagram</p>
+          <p class="card-lbl"   data-i18n="lbl-sol">Решение</p>
+          <p class="card-txt"   data-i18n="c3-sol">AI-двойник на базе ChatGPT — проводит консультацию и закрывает на следующий шаг</p>
+          <div class="pills"><span class="pill">ChatGPT</span></div>
+          <div class="card-result">
+            <p class="card-result-main" data-i18n="c3-result">+10 прогретых клиентов/мес</p>
+            <p class="card-meta"        data-i18n="c3-time">Срок: 3 дня · из необработанного трафика</p>
+          </div>
         </div>
       </div>
 
@@ -746,8 +902,21 @@
         <span class="svc-num">04</span>
         <p class="svc-title" data-i18n="svc4-title">Разработка</p>
         <p class="svc-desc"  data-i18n="svc4-desc">Разработка сложных решений с помощью проверенных партнёров</p>
+        <p class="svc-not-included" data-i18n="svc4-note">* не входит в абонемент $2 500/мес — рассчитывается отдельно</p>
       </div>
     </div>
+
+    <div class="price-block">
+      <div class="price-main">
+        <span class="price-label" data-i18n="price-label">Стоимость</span>
+        <span class="price-val">$2 500<span class="price-period" data-i18n="price-period">/мес</span></span>
+      </div>
+      <div class="price-discount">
+        <span class="price-disc-badge" data-i18n="price-disc-badge">−25%</span>
+        <span class="price-disc-text" data-i18n="price-disc-text">при заключении контракта от 6 месяцев</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -871,13 +1040,18 @@ const T = {
     'site-name':'Ильдар Сагидуллин',
     'nav-method':'Метод','nav-cases':'Кейсы','nav-services':'Услуги','nav-contact':'Контакт','nav-cta':'Оставить заявку',
     'hero-eyebrow':'AI Интегратор',
-    'hero-t1':'УВЕЛИЧИВАЮ','hero-t2':'ЭФФЕКТИВНОСТЬ','hero-t3':'СОТРУДНИКОВ',
-    'hero-sub1':'С ПОМОЩЬЮ ','hero-sub2':'-ИНСТРУМЕНТОВ',
+    'hero-t1':'УВЕЛИЧЬТЕ','hero-t2':'ЭФФЕКТИВНОСТЬ','hero-t3':'ВАШИХ СОТРУДНИКОВ',
+    'hero-sub1':'С ПОМОЩЬЮ ИНСТРУМЕНТОВ ','hero-sub2':' УЖЕ СЕГОДНЯ',
     'hero-desc':'Внедряю AI-решения, которые берут рутину на себя, ускоряют процессы и увеличивают результат команды.',
     'hero-stat1':'Больше обработанных заявок','hero-stat2':'Меньше рутины и ошибок','hero-stat3':'Эффективная команда без найма',
     'hero-cta':'РАЗОБРАТЬ МОЙ БИЗНЕС',
     'hero-note1':'Бесплатный разбор','hero-note2':'20 минут · онлайн · без обязательств',
     'hero-loc':'РАБОТАЮ УДАЛЁННО ПО ВСЕМУ МИРУ · ВЬЕТНАМ',
+    'why-title':'Почему внедрение AI в ваш бизнес провалится',
+    'why-stat':'95% попыток внедрить AI заканчиваются провалом.',
+    'why-p1':'Меня зовут Ильдар Сагидуллин. Я не программист и не разработчик. Я тот, кто понимает бизнес-процессы изнутри и подбирает под них AI-инструменты.',
+    'why-p2':' За 2025 год я прошёл через десятки внедрений. И вот что я вижу постоянно: бизнес пытается внедрять новые технологии по старым правилам.',
+    'why-p3':'За время работы я попробовал десятки подходов. И самым результативным оказался один — внедрение через людей. Именно на этом построен мой метод.',
     'method-eyebrow':'Метод работы','method-h2':'Как я работаю',
     'method-quote':'«AI не заменит человека. Но человек с AI заменит человека без AI.»',
     'step-1':'Расписываю все процессы рабочего дня',
@@ -896,7 +1070,7 @@ const T = {
     'c2-sol':'Человекоподобный AI-оператор — отвечает на вопросы, собирает документы',
     'c2-result':'Экономия $1000+/мес на ФОТ','c2-time':'Срок: 2 недели · найм 2 операторов не потребовался',
     'c3-tag':'Контент / Личный бренд','c3-title':'AI-двойник эксперта',
-    'c3-task':'Обрабатывать входящие заявки из Instagram без бесплатных консультаций',
+    'c3-task':'Увеличить продажи из входящего трафика Instagram',
     'c3-sol':'AI-двойник на базе ChatGPT — проводит консультацию и закрывает на следующий шаг',
     'c3-result':'+10 прогретых клиентов/мес','c3-time':'Срок: 3 дня · из необработанного трафика',
     'cases-note':'+ ещё 20 реализованных проектов: от сайтов до сложных связок автоматизации',
@@ -905,6 +1079,9 @@ const T = {
     'svc2-title':'Интеграция','svc2-desc':'Настраиваю инструменты под ваш бизнес и команду',
     'svc3-title':'Обучение','svc3-desc':'Обучаю сотрудников работать с новыми инструментами',
     'svc4-title':'Разработка','svc4-desc':'Разработка сложных решений с помощью проверенных партнёров',
+    'svc4-note':'* не входит в абонемент $2 500/мес — рассчитывается отдельно',
+    'price-label':'Стоимость','price-period':'/мес',
+    'price-disc-badge':'−25%','price-disc-text':'при заключении контракта от 6 месяцев',
     'tools-eyebrow':'Стек','tools-h2':'Инструменты',
     'contact-eyebrow':'Связаться','contact-h2':'Обсудим автоматизацию вашего бизнеса',
     'contact-text':'Пиши мне в Telegram, обсудим автоматизацию твоего бизнеса. Скину тебе библиотеку промтов для предпринимателя.',
@@ -915,13 +1092,18 @@ const T = {
     'site-name':'Ildar Sagidullin',
     'nav-method':'Method','nav-cases':'Cases','nav-services':'Services','nav-contact':'Contact','nav-cta':'Get in touch',
     'hero-eyebrow':'AI Integrator',
-    'hero-t1':'GROWING','hero-t2':'TEAM','hero-t3':'EFFICIENCY',
-    'hero-sub1':'WITH ','hero-sub2':'-AUTOMATION',
+    'hero-t1':'BOOST','hero-t2':'YOUR TEAM','hero-t3':'EFFICIENCY',
+    'hero-sub1':'WITH AI TOOLS ','hero-sub2':' TODAY',
     'hero-desc':'I implement AI solutions that take over routine work, speed up processes, and multiply team results.',
     'hero-stat1':'More processed leads','hero-stat2':'Less routine and errors','hero-stat3':'Efficient team without new hires',
     'hero-cta':'ANALYZE MY BUSINESS',
     'hero-note1':'Free analysis','hero-note2':'20 min · online · no obligations',
     'hero-loc':'WORKING REMOTELY WORLDWIDE · VIETNAM',
+    'why-title':'Why AI adoption in your business will fail',
+    'why-stat':'95% of AI implementation attempts end in failure.',
+    'why-p1':"My name is Ildar Sagidullin. I'm not a programmer or developer. I'm someone who understands business processes from the inside and matches them with the right AI tools.",
+    'why-p2':' Over 2025 I went through dozens of implementations. And here\'s what I see constantly: businesses try to adopt new technology using the old rules.',
+    'why-p3':'Over time I tried dozens of approaches. The most effective turned out to be just one — implementation through people. That is the foundation of my method.',
     'method-eyebrow':'How I work','method-h2':'My approach',
     'method-quote':'"AI won\'t replace people. But a person with AI will replace a person without AI."',
     'step-1':'Map out all daily workflows in detail',
@@ -940,7 +1122,7 @@ const T = {
     'c2-sol':'Human-like AI operator that answers questions and collects documents',
     'c2-result':'$1,000+/mo saved on payroll','c2-time':'Timeline: 2 weeks · hiring 2 operators was not needed',
     'c3-tag':'Content / Personal brand','c3-title':'AI expert twin',
-    'c3-task':'Handle incoming Instagram leads without giving away free consultations',
+    'c3-task':'Increase sales from incoming Instagram traffic',
     'c3-sol':'ChatGPT-based AI twin that runs the consult and closes to the next step',
     'c3-result':'+10 warmed leads/mo','c3-time':'Timeline: 3 days · from unprocessed traffic',
     'cases-note':'+ 20 more completed projects: from websites to complex automation workflows',
@@ -949,6 +1131,9 @@ const T = {
     'svc2-title':'Integration','svc2-desc':'I configure tools tailored to your business and team',
     'svc3-title':'Training','svc3-desc':'I train your team to work confidently with new tools',
     'svc4-title':'Development','svc4-desc':'Complex solution development with proven partners',
+    'svc4-note':'* not included in the $2,500/mo subscription — priced separately',
+    'price-label':'Price','price-period':'/mo',
+    'price-disc-badge':'−25%','price-disc-text':'when signing a contract for 6+ months',
     'tools-eyebrow':'Toolstack','tools-h2':'Tools',
     'contact-eyebrow':'Get in touch','contact-h2':"Let's discuss automating your business",
     'contact-text':"Write me on Telegram — we'll discuss automating your business. I'll send you a prompt library for entrepreneurs.",
